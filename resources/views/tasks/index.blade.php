@@ -15,7 +15,9 @@
     </x-alert>
     @endif
 
-    <div class="card">
+    <div class="card" data-can-manage="{{ auth()->user()->is_admin() ? 'true' : 'false' }}">
+
+        <x-searchbar id="search" placeholder="Search tasks..." />
 
         <div class="table-wrapper">
 
@@ -57,23 +59,19 @@
                                     View
                                 </a>
 
-                                <a href="{{ route('tasks.edit', $task) }}"
-                                    class="btn btn-secondary">
-                                    Edit
-                                </a>
+                                @if(auth()->user()->is_admin())
+                                    <a href="{{ route('tasks.edit', $task) }}"
+                                        class="btn btn-secondary">
+                                        Edit
+                                    </a>
 
-                                <form action="{{ route('tasks.destroy', $task) }}"
-                                    method="POST"
-                                    onsubmit="return confirm('Delete this task?')">
-
-                                    @csrf
-                                    @method('DELETE')
-
-                                    <button class="btn btn-danger">
+                                    <button type="button"
+                                        class="btn btn-danger"
+                                        data-id="{{ $task->id }}"
+                                        onclick="openDeleteModal(this)">
                                         Delete
                                     </button>
-
-                                </form>
+                                @endif
 
                             </div>
                         </td>
@@ -99,7 +97,10 @@
         </div>
 
     </div>
+
+    <x-modal id="task-modal" />
+
     @push("scripts")
-    <script src="/js/fetch-demo.js"></script>
+    <script src="/js/tasks.js"></script>
     @endpush
 </x-layouts.app>
