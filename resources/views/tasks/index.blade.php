@@ -15,7 +15,22 @@
     </x-alert>
     @endif
 
-    <div class="card">
+    <div class="task-summary">
+        <div class="summary-card">
+            <span class="summary-label">Total tasks</span>
+            <strong class="summary-value">{{ $tasks->count() }}</strong>
+        </div>
+        <div class="summary-card">
+            <span class="summary-label">In progress</span>
+            <strong class="summary-value">{{ $tasks->where('status', 'in_progress')->count() }}</strong>
+        </div>
+        <div class="summary-card">
+            <span class="summary-label">Completed</span>
+            <strong class="summary-value">{{ $tasks->where('status', 'completed')->count() }}</strong>
+        </div>
+    </div>
+
+    <div class="card task-table-card">
 
         <div class="table-wrapper">
 
@@ -57,23 +72,25 @@
                                     View
                                 </a>
 
-                                <a href="{{ route('tasks.edit', $task) }}"
-                                    class="btn btn-secondary">
-                                    Edit
-                                </a>
+                                @can('manage-task', $task)
+                                    <a href="{{ route('tasks.edit', $task) }}"
+                                        class="btn btn-secondary">
+                                        Edit
+                                    </a>
 
-                                <form action="{{ route('tasks.destroy', $task) }}"
-                                    method="POST"
-                                    onsubmit="return confirm('Delete this task?')">
+                                    <form action="{{ route('tasks.destroy', $task) }}"
+                                        method="POST"
+                                        onsubmit="return confirm('Delete this task?')">
 
-                                    @csrf
-                                    @method('DELETE')
+                                        @csrf
+                                        @method('DELETE')
 
-                                    <button class="btn btn-danger">
-                                        Delete
-                                    </button>
+                                        <button class="btn btn-danger">
+                                            Delete
+                                        </button>
 
-                                </form>
+                                    </form>
+                                @endcan
 
                             </div>
                         </td>

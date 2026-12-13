@@ -101,9 +101,42 @@ a {
 .card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 12px;
     padding: 24px;
     margin-bottom: 20px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.task-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.summary-label {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.summary-value {
+    font-size: 28px;
+    line-height: 1;
+}
+
+.task-table-card {
+    padding: 0;
+    overflow: hidden;
 }
 
 .btn {
@@ -157,7 +190,7 @@ table {
 th,
 td {
     text-align: left;
-    padding: 15px;
+    padding: 16px 18px;
     border-bottom: 1px solid var(--border);
     font-size: 14px;
 }
@@ -166,6 +199,14 @@ th {
     color: var(--muted);
     background: #f8fafc;
     font-weight: 600;
+}
+
+tbody tr {
+    transition: background 150ms ease;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
 }
 
 .actions {
@@ -293,5 +334,9 @@ textarea.form-control {
 
     .actions {
         flex-wrap: wrap;
+    }
+
+    .task-summary {
+        grid-template-columns: 1fr;
     }
 }
