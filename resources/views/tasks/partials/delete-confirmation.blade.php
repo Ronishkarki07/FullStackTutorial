@@ -2,23 +2,23 @@
     @csrf
     @method('DELETE')
 
-    <p>Are you sure you want to delete this task?</p>
+    <p class="mb-4 text-slate-700">Are you sure you want to delete this task?</p>
 
-    <div class="detail-label">Task</div>
-    <div class="detail-value">{{ $task->title }}</div>
+    <div class="mb-1 text-sm font-medium text-slate-500">Task</div>
+    <div class="mb-4 font-semibold text-slate-900">{{ $task->title }}</div>
 
-    <p>This action cannot be undone.</p>
+    <p class="mb-5 text-sm text-slate-500">This action cannot be undone.</p>
 
-    <div class="actions">
+    <div class="flex flex-wrap gap-2">
         <button id="delete-button"
             data-id="{{ $task->id }}"
             type="button"
-            class="btn btn-danger"
+            class="inline-flex cursor-pointer items-center justify-center rounded-md bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700"
             onclick="confirmDelete(this)">
             Yes, Delete
         </button>
 
-        <button type="button" class="btn btn-secondary" data-modal-close>
+        <button type="button" class="cursor-pointer rounded-md bg-slate-200 px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-300" data-modal-close>
             Cancel
         </button>
     </div>

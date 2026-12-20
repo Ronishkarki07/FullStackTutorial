@@ -1,26 +1,26 @@
 @props(['paginator'])
 
 @if($paginator->hasPages())
-<div class="pagination">
+<div class="flex flex-wrap items-center gap-1">
 
     @if($paginator->onFirstPage())
-    <span class="disabled">Prev</span>
+    <span class="cursor-not-allowed rounded border border-slate-200 px-3 py-2 text-sm text-slate-400">Prev</span>
     @else
-    <a href="{{ $paginator->previousPageUrl() }}" data-page="{{ $paginator->currentPage() - 1 }}">Prev</a>
+    <a class="rounded border border-slate-300 px-3 py-2 text-sm text-slate-700 hover:bg-slate-100" href="{{ $paginator->previousPageUrl() }}" data-page="{{ $paginator->currentPage() - 1 }}">Prev</a>
     @endif
 
     @foreach($paginator->getUrlRange(1, $paginator->lastPage()) as $page => $url)
     @if($page == $paginator->currentPage())
-    <span class="active">{{ $page }}</span>
+    <span class="rounded border border-blue-600 bg-blue-600 px-3 py-2 text-sm text-white">{{ $page }}</span>
     @else
-    <a href="{{ $url }}" data-page="{{ $page }}">{{ $page }}</a>
+    <a class="rounded border border-slate-300 px-3 py-2 text-sm text-slate-700 hover:bg-slate-100" href="{{ $url }}" data-page="{{ $page }}">{{ $page }}</a>
     @endif
     @endforeach
 
     @if($paginator->hasMorePages())
-    <a href="{{ $paginator->nextPageUrl() }}" data-page="{{ $paginator->currentPage() + 1 }}">Next</a>
+    <a class="rounded border border-slate-300 px-3 py-2 text-sm text-slate-700 hover:bg-slate-100" href="{{ $paginator->nextPageUrl() }}" data-page="{{ $paginator->currentPage() + 1 }}">Next</a>
     @else
-    <span class="disabled">Next</span>
+    <span class="cursor-not-allowed rounded border border-slate-200 px-3 py-2 text-sm text-slate-400">Next</span>
     @endif
 
 </div>
